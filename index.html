@@ -70,7 +70,12 @@ footer a:hover{color:var(--accent)}
     <h1>생활 계산기 &amp; 무료 웹툴,<br>한 곳에서 끝내다</h1>
     <p class="sub">세금·부동산·금융 계산기부터 PDF·이미지·개발자 도구까지. 회원가입도, 앱 설치도 필요 없습니다. 원하는 도구를 검색하거나 아래에서 골라보세요.</p>
     <div class="search"><input id="q" type="search" placeholder="🔍 도구 검색 (예: 퇴직금, DSR, PDF, QR)" aria-label="도구 검색"></div>
-    <p class="stats" id="stats"></p>
+    <div id="fast-search" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px auto 0">
+<style>#fast-search button{font:600 14px/1.4 system-ui;color:#124439;background:#effcf8;padding:9px 14px;border-radius:22px;border:1px solid #b3d6ce;cursor:pointer}#fast-search button:hover,#fast-search button[aria-pressed=true]{background:#15463f;color:white}</style>
+<button type="button">구독료</button><button type="button">판매 마진</button><button type="button">단백질</button><button type="button">AI 비용</button><button type="button">PDF</button><button type="button">전체 보기</button>
+</div>
+<div role="status" id="found-tools" style="font-size:15px;font-weight:600;margin-top:12px"></div>
+<p class="stats" id="stats"></p>
   </div>
 </header>
 
@@ -302,18 +307,40 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 
 // 실시간 검색 필터
 const q = document.getElementById("q");
-q.addEventListener("input", ()=>{
-  const term = q.value.trim().toLowerCase();
-  document.querySelectorAll(".cat").forEach(sec=>{
-    let visible = 0;
-    sec.querySelectorAll("a.card").forEach(card=>{
-      const match = !term || card.dataset.search.includes(term);
-      card.classList.toggle("hidden", !match);
-      if(match) visible++;
-    });
-    sec.classList.toggle("hidden", visible===0);
+const toolsAliases={
+ 'gudok':'구독료 구독비 요금제 넷플릭스 티빙 웨이브 고정비', 'ott-party-calc':'구독료 넷플릭스 정산 파티 더치페이',
+ 'insta-margin-calc':'판매마진 마진율 수익률 손익분기점 쇼핑몰', 'protein-price-calc':'단백질 보충제 닭가슴살 프로틴',
+ 'aiapi':'ai비용 챗지피티 토큰비용 딥시크 deepseek', 'bg-remover':'누끼 배경삭제',
+ 'resume-text-counter':'자소서 자기소개서', 'smart-settle-dutchpay':'엔빵 n빵 더치페이',
+ 'convert-hub':'사진변환 이미지변환', 'pdf-toolbox':'pdf합치기 pdf나누기'
+};
+const quick=document.getElementById('fast-search'),feedback=document.getElementById('found-tools');
+const normalizeTools=x=>x.toLowerCase().replace(/[\s·_-]+/g,'');
+function showTools(){
+ const term=normalizeTools(q.value);
+ let found=0;
+ document.querySelectorAll('.cat').forEach(sec=>{
+  let visible=0;
+  sec.querySelectorAll('a.card').forEach(card=>{
+   const key=new URL(card.href).hostname.split('.')[0];
+   const match=!term||normalizeTools([card.dataset.search||'',card.textContent,toolsAliases[key]||''].join(' ')).includes(term);
+   card.classList.toggle('hidden',!match);
+   if(match){visible++;found++}
   });
+  sec.classList.toggle('hidden',visible===0);
+ });
+ feedback.textContent=term?(found?'검색 결과 '+found+'개 · 아래 목록에서 선택하세요.':'일치하는 도구가 없습니다. 짧은 단어로 검색하거나 전체 보기를 누르세요.'):'';
+ quick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(term===normalizeTools(b.textContent))));
+}
+q.addEventListener('input',showTools);
+quick.addEventListener('click',e=>{
+ if(e.target.tagName!=='BUTTON')return;
+ q.value=e.target.textContent==='전체 보기'?'':e.target.textContent;
+ showTools();
+ if(q.value)document.querySelector('.cat:not(.hidden) a.card:not(.hidden)')?.scrollIntoView({block:'center'});
+ else q.focus();
 });
+showTools();
 
 (adsbygoogle = window.adsbygoogle || []).push({});
 (adsbygoogle = window.adsbygoogle || []).push({});
