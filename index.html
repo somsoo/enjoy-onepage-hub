@@ -81,6 +81,45 @@ footer a:hover{color:var(--accent)}
 
 <div class="wrap">
 
+<section id="monthly-cost" aria-labelledby="cost-heading">
+<style>
+#monthly-cost{max-width:860px;margin:24px auto;padding:clamp(16px,3vw,28px);border-radius:20px;background:#103e3a;color:#f5fffc;text-align:left;box-sizing:border-box}
+#monthly-cost h2{color:inherit;font-size:clamp(20px,3vw,25px);line-height:1.4;margin:0 0 8px;letter-spacing:-.03em}
+#monthly-cost p{font-size:14px;color:#cce8df;margin:6px 0 16px;line-height:1.55}
+#monthly-cost form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px}
+#monthly-cost label{font-size:14px;color:#e5fcf3;min-width:0}
+#monthly-cost input{box-sizing:border-box;border-radius:10px;padding:12px;margin-top:6px;color:#123d38;background:#fff;width:100%;font-size:16px;font-weight:600;border:1px solid #bcd4cb}
+#monthly-cost input:focus-visible,#monthly-cost a:focus-visible{outline:3px solid #ffcb75;outline-offset:2px}
+#monthly-cost output{display:block;font-size:18px;font-weight:700;color:#b3f8d3;margin-top:16px;overflow-wrap:anywhere}
+#monthly-cost a,#monthly-cost button{background:none;color:#fff;font-weight:600;font-size:14px;border:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px 0;display:inline-block;margin-right:18px}
+</style>
+<h2 id="cost-heading">매달 나가는 돈, 1년이면 얼마일까요?</h2>
+<p>최근 한 달에 실제로 결제한 금액을 원 단위로 입력하세요. 빈칸은 0원으로 계산하며 연간 결제는 12로 나눠 입력하세요.</p>
+<form autocomplete="off">
+<label>영상·음악 구독<input type="number" inputmode="numeric" min="0" max="100000000" step="1" placeholder="예시 17,000"></label>
+<label>AI·업무 도구<input type="number" inputmode="numeric" min="0" max="100000000" step="1" placeholder="예시 25,000"></label>
+<label>기타 월 고정비<input type="number" inputmode="numeric" min="0" max="100000000" step="1" placeholder="예시 8,000"></label>
+</form>
+<output aria-live="polite">금액을 입력하면 월 합계와 연간 비용을 비교할 수 있습니다.</output>
+<div><button type="button" id="cost-clear">초기화</button><a href="https://gudok.enjoy-onepage.com/#save-year" referrerpolicy="no-referrer">요금제 변경 시 절약액 →</a><a href="https://aiapi.enjoy-onepage.com/#request-budget" referrerpolicy="no-referrer">AI 예산별 요청 수 →</a></div>
+<script>
+(()=>{
+ const area=document.getElementById('monthly-cost'),form=area.querySelector('form'),fields=[...form.querySelectorAll('input')],result=area.querySelector('output');
+ const initial=result.textContent,won=v=>v.toLocaleString('ko-KR')+'원';
+ function update(){
+  if(fields.some(f=>!f.validity.valid)){result.textContent='각 항목에 0원부터 1억원까지 정수로 입력하세요.';return}
+  if(fields.every(f=>!f.value)){result.textContent=initial;return}
+  const total=fields.reduce((s,f)=>s+Number(f.value),0);
+  result.textContent='월 '+won(total)+' · 연 '+won(total*12)+' · 10% 줄이면 연 '+won(Math.round(total*1.2))+' 절약';
+ }
+ form.addEventListener('submit',e=>e.preventDefault());
+ form.addEventListener('input',update);
+ document.getElementById('cost-clear').onclick=()=>{form.reset();update();fields[0].focus()};
+ update();
+})();
+</script>
+</section>
+
   <nav aria-label="지출 비교 도구" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0">
   <a href="https://gudok.enjoy-onepage.com/#save-year" style="border-radius:12px;background:#11564e;color:white;padding:12px 16px">연간 구독료 절약액</a>
   <a href="https://aiapi.enjoy-onepage.com/#request-budget" style="border-radius:12px;background:#233f73;color:white;padding:12px 16px">AI 예산별 요청 수</a>
