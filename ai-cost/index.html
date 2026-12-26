@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek API 피크·비피크 비용 계산기 | Enjoy OnePage</title><meta name="description" content="한 달 입력·출력 토큰 수와 비피크 시간대의 처리 비율을 바꿔 Flash와 Pro의 예상 청구액과 절감액을 비교하세요.">
+<link rel="stylesheet" href="/compare.css"><script defer src="/compare.js"></script></head>
+<body data-tool="ai-cost"><header><a href="/">← Enjoy OnePage</a><span>생활비 비교 도구</span></header>
+<main><h1>DeepSeek API 피크·비피크 비용 계산기</h1><p>한 달 입력·출력 토큰 수와 비피크 시간대의 처리 비율을 바꿔 Flash와 Pro의 예상 청구액과 절감액을 비교하세요.</p>
+<div class="grid"><section><h2>조건 설정</h2><p>예시 값을 바꾸면 바로 계산됩니다.</p>
+<form><label>월 입력 토큰<input type="number" min="0" max="1000000000000" required value="10000000" inputmode="numeric"></label><label>월 출력 토큰<input type="number" min="0" max="1000000000000" required value="2000000" inputmode="numeric"></label><label>비피크 처리 비율 <strong id="ratio">50%</strong><input type="range" min="0" max="100" value="50" step="5"></label><button type="reset">예시로 초기화</button></form></section>
+<section class="results"><h2>비교 결과</h2><div id="result" aria-live="polite">계산 준비 중…</div><p id="source"></p><button id="retry" hidden>요금 다시 읽기</button></section></div>
+<noscript>계산하려면 자바스크립트를 켜 주세요.</noscript>
+<article><h2>비피크 비율은 어떻게 잡나요?</h2><p>매일 같은 양을 처리하는 작업 10개 중 3개를 비피크에 실행한다면 30%로 설정하세요. 작업마다 크기가 다르면 토큰 수를 기준으로 잡으세요. 입력과 출력에 같은 비율을 적용합니다.</p><h2>실제 청구액과 차이가 나는 이유는?</h2><p>입력은 캐시 미적중 기준입니다. 입력과 출력 각각의 백만 토큰당 단가에 사용량을 곱하고 시간대 비중으로 가중 평균합니다. 캐시 할인, 별도 도구 비용, 세금과 환율은 제외합니다. 피크 시간은 <a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek 공식 요금표</a>에서 확인하세요.</p>
+<a href="https://aiapi.enjoy-onepage.com/#request-budget">월 예산으로 가능한 요청 수 →</a></article>
+<nav><a href="/ott/">OTT 예산별 조합 찾기 →</a><a href="/ai-cost/">AI 시간대별 비용 →</a><a href="/protein/">단백질 묶음 구매비 →</a></nav></main><footer>입력값은 이 기기에서만 계산합니다. <a href="/privacy.html">개인정보처리방침</a></footer></body></html>
